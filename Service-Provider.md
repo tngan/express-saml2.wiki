@@ -75,3 +75,49 @@ var sp = saml.ServiceProvider({
     privateKeyFilePass: 'myPassword'
 },'./metadata_sp.xml');
 ```
+
+###Methods
+
+####sp.sendLoginRequest (idp, requestInfo, binding, callback, rcallback)
+Generates the login request and callback to developers to design their own method.
+
+* `idp <IdentityProvider>` Declare the target entity
+* `binding <string>` Define the binding used to send login request, 'post' or 'redirect'
+* `callback <function>` Function with parameters rendered in a form post
+  * `callback(url)` url is the logout request redirect URL (Redirect binding)
+  * `callback(obj)` parameters rendered in a form post (Post binding)
+* `rcallback` <function|optional>  Function with loginRequestTemplate defined in setting object (#1)
+
+####sp.parseLoginResponse (idp, binding, req, callback)
+Validation and callback parsed the URL parameters (#2).
+
+* `idp <IdentityProvider>` Declare the target entity
+* `binding <string>` Define the binding used to send login response, only support 'post'
+* `req <object>` req object in express
+* `callback <function>` Function with parameter
+
+####sp.sendLogoutResponse (idp, requestInfo, binding, user, relayState, callback, rcallback)
+Generates the logout response and callback to developers to replace user-defined tags.
+
+* `idp <IdentityProvider>` Declare the target entity
+* `requestInfo <object>` Callback parameter from parseLogoutRequest
+* `binding <string>` Define the binding used to send logout response, 'post' or 'redirect'
+* `user <object>` User information in your session (e.g. req.user)
+* `relayState <string>` URL to which to redirect the user when logout is complete
+* `req <object>` req object in express
+* `callback <function>` Function with parameter
+  * `callback(url)` url is the logout response redirect URL (Redirect binding)
+  * `callback(obj)` parameters rendered in a form post (Post binding)
+* `rcallback <function|optional>` Function with logoutResponseTemplate defined in setting object (#1)
+
+####sp.parseLogoutRequest (idp, binding, req, callback)
+Validation and callback parsed the URL parameters.
+
+* `idp <IdentityProvider>` Declare the target entity
+* `binding <string>` Define the binding of logout request is received, 'post' or 'redirect'
+* `req <object>` req object in express
+* `callback <function>` Function with parameters
+
+####Remarks
+1. User can replace the tags in their custom logout response template in this `rCallback`.
+1. We provide basic checking, user can continue their checking in `callback`.
