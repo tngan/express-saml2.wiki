@@ -1,5 +1,7 @@
 ##Identity Provider
 
+An entity which authenticates the users.
+
 ###Constructor
 
 ####saml.IdentityProvider (setting, metadata)
