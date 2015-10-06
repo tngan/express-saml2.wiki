@@ -1,4 +1,4 @@
-Constructor
-* [IdentityProvider(setting,metadata)](#samlidentityprovider-setting-metadata)
-* [IdentityProvider(metadata)](#samlidentityprovider-metadata)
+Constructors
+* [IdentityProvider(setting,meta)](#samlidentityprovider-setting-metadata)
+* [IdentityProvider(meta)](#samlidentityprovider-metadata)
 * [IdentityProvider(setting)](#samlidentityprovider-setting)
