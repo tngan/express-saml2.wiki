@@ -20,12 +20,15 @@ Construct it by importing metadata, use unless you confirm that the idp follows 
 + `loginResponseTemplate <string|optional>` Login response template (#1)
 + `logoutRequestTemplate <string|optional>` Logout request template (#1)
 + `generateID <function|optional>`  Identifier generation of request/response
-+ `privateKeyFile <string|optional>` File path of .pem file
-+ `privateKeyFilePass <string|optional>` Set if your .pem file has protected passpharse (recommend)
++ `privateKeyFile <string|optional>` File path of .pem file for signature
++ `privateKeyFilePass <string|optional>` Set if your .pem file has protected passphrase (recommend)
 + `nameIDFormat <[string]|optional>` Define the support name ID format
 + `singleLogoutService <[object]|optional>` Define binding and location of each single logout service (#3)
 + `wantAuthnRequestsSigned <boolean|optional>` Define whether login request need signature (Default is false) (#4)
-+ `wantLogoutResponseSigned <boolean|optional>` Define whether logout response need signature (Default is false) (#5)
++ `wantLogoutResponseSigned <boolean|optional>` Define whether logout response needs signature (Default is false) (#5)
++ `isAssertionEncrypted <boolean|optional>` Define whether assertion in response is encrypted
++ `encPrivateKeyFile <string|optional>`File path of .pem file for assertion encryption
++ `encPrivateKeyFilePass <string|optional>` Set if your .pem for assertion encryption has protected passphrase (recommend)
 + `entityID <string>` Define the entity ID, a.k.a issuer
 + `singleSignOnService <[object]>` Define binding and location of each single sign on service
 + `signingCertFile <string>` File path of .cer file which is your X.509 certificate (#2)
