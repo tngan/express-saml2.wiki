@@ -30,7 +30,7 @@ Construct it by importing metadata, use unless you confirm that the idp follows 
 + `encPrivateKeyFile <string|optional>`File path of .pem file for assertion encryption
 + `encPrivateKeyFilePass <string|optional>` Set if your .pem for assertion encryption has protected passphrase (recommend)
 + `dataEncryptionAlgorithm <string|optional>` XML Encryption algorithm for data, default is AES256
-+ `keyEncryptionAlgorithm` <string|optional>` XML Encryption algorithm for key, default is RSA_1_5
++ `keyEncryptionAlgorithm <string|optional>` XML Encryption algorithm for key, default is RSA_1_5
 + `entityID <string>` Define the entity ID, a.k.a issuer
 + `singleSignOnService <[object]>` Define binding and location of each single sign on service
 + `signingCertFile <string>` File path of .cer file which is your X.509 certificate (#2)
