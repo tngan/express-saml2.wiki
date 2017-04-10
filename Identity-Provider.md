@@ -1,16 +1,16 @@
-##Identity Provider
+## Identity Provider
 
 An entity which authenticates the users.
 
-###Constructor
+### Constructor
 
-####saml.IdentityProvider (setting, metadata)
+#### saml.IdentityProvider (setting, metadata)
 Construct it by using both metadata and setting
 
-####saml.IdentityProvider (metadata)
+#### saml.IdentityProvider (metadata)
 Construct it by importing metadata, use unless you confirm that the idp follows our default setting
 
-####saml.IdentityProvider (setting)
+#### saml.IdentityProvider (setting)
 (Advanced) Construct it by custom setting, a new metadata will be also generated
 
 `metadata <string>` - path of the metadata (e.g. ./path/mymetadata.xml)<br/>
@@ -35,7 +35,7 @@ Construct it by importing metadata, use unless you confirm that the idp follows 
 + `singleSignOnService <[object]>` Define binding and location of each single sign on service
 + `signingCertFile <string>` File path of .cer file which is your X.509 certificate (#2)
 
-####Remarks:
+#### Remarks:
 
 1. Need to set up another callback function in order to dynamically replace the tag in template
 1. We recommend to have signature so this field should be specified when metadata is not imported
@@ -43,7 +43,7 @@ Construct it by importing metadata, use unless you confirm that the idp follows 
 1. Service Provider signs login request if set to true
 1. Service Provider signs logout response if set to true
 
-###Example
+### Example
 ```javascript
 // Sample of IDP setting used to construct an identity provider
 var idpSetting = {
@@ -81,8 +81,8 @@ var idp = saml.IdentityProvider({
 },'./metadata_idp.xml');
 ```
 
-###Methods
-####idp.sendLoginResponse (sp, requestInfo, binding, user, callback, rcallback)
+### Methods
+#### idp.sendLoginResponse (sp, requestInfo, binding, user, callback, rcallback)
 Generates the login response and callback to developers to design their own method
 
 * `sp <ServiceProvider>` Declare the target entity
@@ -92,7 +92,7 @@ Generates the login response and callback to developers to design their own meth
 * `callback <function>` Function with parameters rendered in a form post
 * `rcallback <function|optional>` Function with loginResponseTemplate defined in setting object (#1)
 
-####idp.parseLoginRequest (sp, binding, req, callback)
+#### idp.parseLoginRequest (sp, binding, req, callback)
 Validation and callback with parsed URL parameters (#2)
 
 * `sp <ServiceProvider>` Declare the source entity
@@ -100,7 +100,7 @@ Validation and callback with parsed URL parameters (#2)
 * `req <object>` req object in express
 * `callback <function>` Function with parameter
 
-####idp.sendLogoutRequest (sp, binding, user, relayState, callback, rcallback)
+#### idp.sendLogoutRequest (sp, binding, user, relayState, callback, rcallback)
 Generates the logout request and callback to developers to replace user-defined tags in xml
 
 * `sp <ServiceProvider>` Declare the target entity
@@ -113,7 +113,7 @@ Generates the logout request and callback to developers to replace user-defined 
    - `callback(obj)` parameters rendered in a form post (Post binding)
 * `rcallback` <function|optional>` Function with logoutRequestTemplate defined in setting object (#1)
 
-####idp.parseLogoutResponse(sp,binding,req,callback)
+#### idp.parseLogoutResponse(sp,binding,req,callback)
 Validation and callback with parsed URL parameters
 
 * `sp <ServiceProvider>` Declare the source entity
@@ -121,6 +121,6 @@ Validation and callback with parsed URL parameters
 * `req <object>` req object in express
 * `callback <function>` Function with parameters
 
-####Remarks:
+#### Remarks:
 1. User can replace the tags in their custom logout request template in `rCallback`.
 1. We provide basic checking, user can continue their checking in `callback`.
