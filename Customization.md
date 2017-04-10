@@ -52,14 +52,14 @@ replaceTagsByValue: function replaceTagsByValue(rawXML,tagValues){
     return rawXML;
 }
 ```
-###Release metadata in public
+### Release metadata in public
 Developer can decide to release the entity metadata publicly.
 ```javascript
 router.get('/metadata',function(req, res, next){
     res.header('Content-Type','text/xml').send(idp.getMetadata());
 });
 ```
-###Additional validation
+### Additional validation
 There is a callback function in each sending action. It only checks the signature (if any), the issuer name and timestamp, but developers may want to validate the request/response more than that. Here is the example:
 ```javascript
 /*
