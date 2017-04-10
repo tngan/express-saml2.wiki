@@ -1,21 +1,21 @@
-##Entity
+## Entity
 
 The following methods can be used in `IdentityProvider` and `ServiceProvider`
 
-###Properties
-####entityMeta
+### Properties
+#### entityMeta
 Get the Metadata object
-####entitySetting
+#### entitySetting
 Get the Setting object
 
-###Methods
-####getEntityID ()
+### Methods
+#### getEntityID ()
 Get the entity ID specifies in metadata<br/>
-####getEntitySetting ()
+#### getEntitySetting ()
 Get the entity Setting
-####parseMetadata ()
+#### parseMetadata ()
 Get the essential elements from metadata
-####getMetadata ()
+#### getMetadata ()
 Get the metadata in XML format
-####exportMetadata (exportFile)
+#### exportMetadata (exportFile)
 * `exportFile <string>` File path where the metadata exports to (e.g. ./path/mymetadata.xml)
