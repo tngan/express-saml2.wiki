@@ -22,7 +22,7 @@ Construct it by importing metadata, use unless you confirm that the idp follows 
 * `generateID <function|optional>` Function to generate the ID of request/response
 * `privateKeyFile <string|optional>` File path of .pem file
 * `privateKeyFilePass <string|optional>` Set if your .pem file has protected passphrase (recommend)
-* `nameIDFormat <[string]|optional>` Define the support name ID format
+* `loginNameIDFormat <[string]|optional>` Define the support name ID format
 * `singleLogoutService <[object]|optional>` Define binding location of each logout service (#3)
 * `wantAssertionsSigned <boolean|optional>` Define if signed assertion is needed (Default is false) (#4)
 * `wantLogoutRequestSigned <boolean|optional>` Define if signed logout request is needed (Default is false) (#5)
