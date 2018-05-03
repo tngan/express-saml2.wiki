@@ -1,1 +1,0 @@
-Copyright (C) 2015 Tony Ngan, released under the MIT License.
